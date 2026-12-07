@@ -1,0 +1,1 @@
+{"instruction": "Extract invoice details into strict JSON.", "input": "Tax Invoice No: INV-2026-089 | Date: 12-08-2026 | Vendor: Sharma Traders | GSTIN: 07AABCS1429B1Z5 | Total: Rs. 11,800 (Incl. 18% GST)", "output": "{\"invoice_number\": \"INV-2026-089\", \"date\": \"2026-08-12\", \"vendor_name\": \"Sharma Traders\", \"gstin\": \"07AABCS1429B1Z5\", \"total_amount\": 11800.0}"}
