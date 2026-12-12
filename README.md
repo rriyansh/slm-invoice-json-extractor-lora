@@ -52,6 +52,12 @@ The [training script](src/train.py) loads the pretrained Unsloth Llama 3.2 3B In
 
 The included dataset contains one example, sufficient to demonstrate the instruction/input/output structure but not to demonstrate generalization. The script is an adaptation of a pretrained model, not pretraining from scratch. Check compatible versions and hardware before attempting to reproduce it; dependencies in [requirements.txt](requirements.txt) are not pinned.
 
+## Choose a verification path
+
+- **Offline schema and inference contract:** [GitHub Actions](.github/workflows/ci.yml) uses fake Ollama responses to check valid data, invalid JSON, and missing fields. No model weights, Ollama service, or GPU are needed.
+- **Local model smoke test:** follow the instructions below when you have a compatible GGUF. This checks model integration, not field accuracy.
+- **Training experiment:** read [the training configuration](#what-does-lora-fine-tuning-configure) and confirm compatible versions and hardware. A training run and export are not part of CI.
+
 ## Run the text-only smoke example
 
 Install and start [Ollama](https://ollama.com/) separately. Use a virtual environment for the inference dependencies; the complete requirements list also pulls in training libraries. From the repository root:
@@ -59,13 +65,13 @@ Install and start [Ollama](https://ollama.com/) separately. Use a virtual enviro
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install ollama pydantic
+python -m pip install "ollama<1" "pydantic>=2,<3"
 # Once you have the compatible GGUF locally at the path in Modelfile:
 ollama create invoice-extractor -f Modelfile
 python src/inference.py
 ```
 
-Inspect the included sample for a returned `status` and expected schema fields. `python -m compileall -q src` checks syntax only. There is no automated benchmark or test suite in this checkout, and successful validation is not proof of extraction accuracy. Do not expose raw model output from failed validation in a production API or log.
+Inspect the included sample for a returned `status` and expected schema fields. `python -m compileall -q src` checks syntax only. The offline CI smoke check exercises the schema and inference result handling, not an accuracy benchmark. Successful validation is not proof of extraction accuracy. Do not expose raw model output from failed validation in a production API or log.
 
 ## What should be verified before a production rollout?
 
